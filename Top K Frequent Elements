@@ -1,0 +1,45 @@
+public class Pair implements Comparable<Pair> {
+    int number;
+    int freq;
+    
+    public Pair(int number,int freq){
+        this.number = number;
+        this.freq = freq;
+    }
+
+    @Override
+    public int compareTo(Pair other){
+        return this.freq-other.freq;
+    }
+
+}
+class Solution {
+    public int[] topKFrequent(int[] nums, int k) {
+        HashMap<Integer,Integer> mapi = new HashMap<>();
+        int n = nums.length;
+
+        for(int i = 0;i<n;i++){
+            mapi.put(nums[i],mapi.getOrDefault(nums[i],0)+1);
+        }
+
+        PriorityQueue<Pair> pq = new PriorityQueue<>();
+        for(int a: mapi.keySet()){
+            Pair p = new Pair(a,mapi.get(a));
+            pq.add(p);
+            if(pq.size()>k){
+                pq.poll();
+            }
+        }
+
+        int ans[] = new int[k];
+        int i = 0;
+
+        while(!pq.isEmpty()){
+            ans[i++] = pq.poll().number;
+        }
+
+        Arrays.sort(ans);
+
+        return ans;
+    }
+}
